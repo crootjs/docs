@@ -13,7 +13,7 @@ import { createMap } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/map.js
 import { addModel, setPartColor, highlightPart } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/mapmodel.js";
 ```
 
-`mapmodel.js` **re-exports every function of [`model3d.js`](model3d)**. For models on the map, import those functions (`setPartColor`, `highlightPart`, `setPartTransform`, ...) from `mapmodel.js`, not from a separate `model3d.js` import: a module imported from another URL (for example `model3d.min.js`) is another copy with its own list of viewers, so it does not know the `viewerId` of a model on the map.
+`mapmodel.js` **re-exports every function of [`model3d.js`](model3d)**. For models on the map, import those functions (`setPartColor`, `highlightPart`, `setPartTransform`, ...) from `mapmodel.js`, not from a separate `model3d.js` import: a module imported from another URL (for example `min/model3d.js`) is another copy with its own list of viewers, so it does not know the `viewerId` of a model on the map.
 
 ## `addModel(id, position, source, options)`
 

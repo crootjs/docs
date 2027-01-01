@@ -9,11 +9,11 @@ It follows the same principles as the CrootJS JS modules: small and frugal (no f
 ## Usage
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/croot.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/croot.css">
 <link rel="stylesheet" href="style.css">
 ```
 
-Since 0.0.43 `croot.min.css` is minified by CrootJS itself and shipped in every release, so its content is fixed and its SRI hash is in `integrity.json` ([SRI](./#locking-file-contents-with-integrity-sri)); up to 0.0.42 jsDelivr minified it. Put your page CSS **after** it, although the order doesn't actually matter: every `croot.css` rule lives in `@layer croot`, and unlayered CSS always beats layers, so you can override anything without `!important`.
+The files in `min/` (since 0.0.44) are minified, and their SRI hashes are in `integrity.json` ([SRI](./#locking-file-contents-with-integrity-sri)). The old name `croot.min.css` still exists, but [jsDelivr sometimes replaces its content](./). Put your page CSS **after** it, although the order doesn't actually matter: every `croot.css` rule lives in `@layer croot`, and unlayered CSS always beats layers, so you can override anything without `!important`.
 
 Full showcase of every element and component: [croot.js.org/examples/css](https://croot.js.org/examples/css/). For application pages there are optional extras, [`ui.css` and `themes.css`](ui), and copy-ready [page patterns](https://croot.js.org/examples/pola/).
 
@@ -94,8 +94,8 @@ Gaps and column widths are set per element with variables:
 A small icon set in a separate file, `icons.css` (about 2 KB gzipped), replacing Boxicons or Font Awesome for dashboards. Pages without icons only need `croot.css`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/croot.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/croot.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/icons.css">
 
 <button><span class="icon icon-download" aria-hidden="true"></span> Download</button>
 

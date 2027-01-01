@@ -53,7 +53,8 @@ Membuat grafik di dalam elemen `id` (biasanya `<div>` kosong). Kalau elemen itu 
 | `stacked` | `true` supaya batang beberapa seri bertumpuk, bukan berdampingan. Hanya untuk `"bar"` |
 | `format` | Fungsi `angka => teks` untuk tooltip, tabel, sumbu, dan total donat. Bawaan `Intl.NumberFormat("id-ID")` |
 | `colors` | Array warna CSS pengganti palet bawaan, dipakai berurutan per seri (donat: per irisan) |
-| `height` | Tinggi grafik dalam piksel. Bawaan `300` |
+| `horizontal` | `true` untuk batang mendatar, cocok untuk label panjang (sejak 0.0.44). Hanya untuk `"bar"`, bisa digabung dengan `stacked` |
+| `height` | Tinggi grafik dalam piksel. Bawaan `300`. Untuk batang horizontal: tinggi minimum, bawaannya mengikuti isi |
 
 ### `update(changes)`
 
@@ -75,6 +76,18 @@ Menghapus grafik beserta legenda, tabel, dan pemantau ukurannya. Elemen wadah te
 ## Jenis Grafik
 
 - **Batang** (`"bar"`): vertikal, selalu mulai dari nol supaya panjangnya jujur; nilai negatif turun di bawah garis nol. Beberapa seri berdampingan per label, atau bertumpuk dengan `stacked: true`. Lebar batang paling banyak 24 px.
+- **Batang horizontal** (`"bar"` dengan `horizontal: true`): untuk label panjang seperti pertanyaan survei atau nama unit. Label tampil utuh di kolom kiri (paling lebar 40% grafik) dan dibungkus ke beberapa baris, tidak dipotong atau dilewati. Urutan dari atas ke bawah sesuai `labels`, dan grafik bertambah tinggi mengikuti jumlah batang dan baris label. Penunjuk di atas label juga memunculkan tooltip.
+
+```javascript
+createChart("survei", {
+    type: "bar",
+    horizontal: true,
+    title: "Rata-rata nilai per pernyataan",
+    labels: ["Petunjuk pengisian mudah dipahami", "Waktu yang diberikan cukup untuk menjawab semua soal"],
+    series: [{ name: "Nilai", values: [4.2, 3.6] }]
+});
+```
+
 - **Garis** (`"line"`): satu atau beberapa seri. Sumbu nilai mengikuti rentang data (tidak dipaksa mulai dari nol). Titik digambar kalau jarak antarlabel cukup lebar; saat disorot muncul garis bantu vertikal dan titik setiap seri.
 - **Donat** (`"donut"`): bagian dari keseluruhan, dengan total di tengah dan persentase di legenda. Nilai negatif atau kosong dihitung nol. Kalau irisan lebih banyak dari jumlah warna (8, atau panjang `colors`), irisan pertama tampil sebanyak jumlah warna dikurangi satu dan sisanya digabung jadi satu irisan "Lainnya", karena warna yang diulang membuat dua irisan tampak sama; urutkan data Anda dulu kalau ingin yang kecil-kecil yang digabung.
 
@@ -82,7 +95,7 @@ Grafik batang atau garis dengan seri lebih banyak dari jumlah warna melempar `Er
 
 ## Ukuran Mengikuti Wadah
 
-Lebar grafik selalu sama dengan lebar wadahnya. `chart.js` memantau wadah dengan `ResizeObserver` dan menggambar ulang SVG dalam piksel sebenarnya setiap kali lebarnya berubah. Cara ini dipilih daripada `viewBox` yang diskalakan karena dengan `viewBox` teks ikut mengecil di ponsel, sedangkan dengan menggambar ulang teks tetap 12 px dan jumlah label sumbu menyesuaikan lebar (label yang tidak muat dilewati). Tingginya tetap, dari opsi `height`.
+Lebar grafik selalu sama dengan lebar wadahnya. `chart.js` memantau wadah dengan `ResizeObserver` dan menggambar ulang SVG dalam piksel sebenarnya setiap kali lebarnya berubah. Cara ini dipilih daripada `viewBox` yang diskalakan karena dengan `viewBox` teks ikut mengecil di ponsel, sedangkan dengan menggambar ulang teks tetap 12 px dan jumlah label sumbu menyesuaikan lebar (label yang tidak muat dilewati). Tingginya tetap, dari opsi `height`, kecuali batang horizontal yang mengikuti isinya.
 
 Wadah yang tersembunyi (`display: none`, lebar 0) baru digambar ketika tampil.
 
@@ -103,7 +116,7 @@ Atau per grafik lewat opsi `colors: ["#1d4ed8", "#b45309"]`.
 
 Teks, garis bantu, celah antarsegmen, dan tooltip memakai variabel croot.css (`--croot-text`, `--croot-muted`, `--croot-border`, `--croot-surface`, `--croot-focus`, `--croot-font`) dengan nilai cadangan, jadi tetap jalan tanpa croot.css. Celah 2 px antara segmen bertumpuk dan irisan donat berwarna `--croot-surface`, jadi letakkan grafik di atas latar itu (misalnya di dalam `.card`).
 
-Gaya bawaan disuntikkan di awal `<head>`, jadi CSS halaman Anda menang tanpa `!important`. Kelas yang bisa ditimpa: `.crootjs-chart`, `.crootjs-chart-legend`, `.crootjs-chart-tooltip`, `.crootjs-chart-text`, `.crootjs-chart-grid`.
+Gaya bawaan disuntikkan di awal `<head>`, jadi CSS halaman Anda menang tanpa `!important`. Untuk situs dengan CSP ketat, muat `min/chart.css` ([caranya](./#situs-dengan-content-security-policy-ketat)). Kelas yang bisa ditimpa: `.crootjs-chart`, `.crootjs-chart-legend`, `.crootjs-chart-tooltip`, `.crootjs-chart-text`, `.crootjs-chart-grid`.
 
 ## Aksesibilitas
 

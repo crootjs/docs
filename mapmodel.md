@@ -13,7 +13,7 @@ import { createMap } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/map.js
 import { addModel, setPartColor, highlightPart } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/mapmodel.js";
 ```
 
-`mapmodel.js` **mengekspor ulang semua fungsi [`model3d.js`](model3d)**. Untuk model di peta, impor fungsi-fungsi itu (`setPartColor`, `highlightPart`, `setPartTransform`, ...) dari `mapmodel.js`, bukan dari `model3d.js` terpisah: modul yang diimpor dari URL lain (misalnya `model3d.min.js`) adalah salinan lain dengan daftar penampil sendiri, sehingga `viewerId` model di peta tidak dikenalnya.
+`mapmodel.js` **mengekspor ulang semua fungsi [`model3d.js`](model3d)**. Untuk model di peta, impor fungsi-fungsi itu (`setPartColor`, `highlightPart`, `setPartTransform`, ...) dari `mapmodel.js`, bukan dari `model3d.js` terpisah: modul yang diimpor dari URL lain (misalnya `min/model3d.js`) adalah salinan lain dengan daftar penampil sendiri, sehingga `viewerId` model di peta tidak dikenalnya.
 
 ## `addModel(id, position, source, options)`
 

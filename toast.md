@@ -60,7 +60,7 @@ if (status === 200) {
 
 ## Catatan
 
-- Style toast disisipkan sekali sebagai `<style id="crootjs-toast-style">` di awal `<head>`, dan wadahnya `<div id="crootjs-toast-container">` di akhir `<body>`. Ini bagian dari cara kerja modul, bukan CSS yang perlu kamu tulis. Karena `<style>` itu ada di awal `<head>`, aturan di CSS proyekmu untuk `.crootjs-toast` dan kelas warnanya langsung menang (sejak 0.0.34).
+- Style toast disisipkan sekali sebagai `<style id="crootjs-toast-style">` di awal `<head>`, dan wadahnya `<div id="crootjs-toast-container">` di akhir `<body>`. Ini bagian dari cara kerja modul, bukan CSS yang perlu kamu tulis. Untuk CSP ketat, muat `min/toast.css` ([caranya](./#situs-dengan-content-security-policy-ketat)). Karena `<style>` itu ada di awal `<head>`, aturan di CSS proyekmu untuk `.crootjs-toast` dan kelas warnanya langsung menang (sejak 0.0.34).
 - Warnanya diambil dari variabel [croot.css](css) (`--croot-success`, `--croot-danger`, `--croot-warning`, `--croot-info`, teks `--croot-accent-text`), jadi ikut mode gelap kalau halaman memakai croot.css. Tanpa croot.css dipakai warna terangnya. Semua kombinasi memenuhi kontras WCAG AA. Ganti variabel itu untuk mengubah warna.
 - Pembaca layar membacakan setiap toast: wadahnya `aria-live="polite"`, dan toast `"error"` memakai `role="alert"` sehingga dibacakan segera. Supaya toast pertama ikut terbaca, toast yang muncul dalam 100 ms setelah wadah dibuat ditunda sampai 100 ms itu lewat (urutannya tetap).
 - Dengan `prefers-reduced-motion` toast muncul tanpa animasi.

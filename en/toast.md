@@ -60,7 +60,7 @@ if (status === 200) {
 
 ## Notes
 
-- The styles are injected once as `<style id="crootjs-toast-style">` at the start of `<head>`, and the container is a `<div id="crootjs-toast-container">` at the end of `<body>`. This is part of how the module works, not CSS you need to write. Because that `<style>` comes first in `<head>`, your own rules for `.crootjs-toast` and its color classes win without extra specificity (since 0.0.34).
+- The styles are injected once as `<style id="crootjs-toast-style">` at the start of `<head>`, and the container is a `<div id="crootjs-toast-container">` at the end of `<body>`. This is part of how the module works, not CSS you need to write. For a strict CSP, load `min/toast.css` ([how](./#sites-with-a-strict-content-security-policy)). Because that `<style>` comes first in `<head>`, your own rules for `.crootjs-toast` and its color classes win without extra specificity (since 0.0.34).
 - The colors come from the [croot.css](css) variables (`--croot-success`, `--croot-danger`, `--croot-warning`, `--croot-info`, text `--croot-accent-text`), so they follow dark mode on pages that use croot.css. Without croot.css the light values are used. Every combination meets WCAG AA contrast. Override those variables to change the colors.
 - Screen readers announce every toast: the container is `aria-live="polite"`, and `"error"` toasts have `role="alert"`, so they are announced right away. So that the first toast is announced too, toasts shown within 100 ms of the container being created wait until those 100 ms have passed (in order).
 - With `prefers-reduced-motion` toasts appear without animation.

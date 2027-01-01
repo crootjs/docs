@@ -12,10 +12,10 @@ CrootJS is the successor of **JSCroot**. The modules come from the same code (`j
    // before
    import { getJSON } from "https://cdn.jsdelivr.net/gh/jscroot/lib@0.2.8/api.js";
    // after
-   import { getJSON } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/api.min.js";
+   import { getJSON } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js";
    ```
 
-   Always pin a version (`@0.0.33`). URLs without one (`jscroot/lib/api.js`, used in some old examples) can change at any time. Use `.min.js` in production.
+   Always pin a version (`@0.0.33`). URLs without one (`jscroot/lib/api.js`, used in some old examples) can change at any time. Use the files in `min/` in production.
 2. If your code comes from JSCroot **0.2.0 or older**, adjust the argument order and replace removed functions (tables below).
 3. Test the page, including with the server down or the network off: network failures behave differently now (see the last section).
 

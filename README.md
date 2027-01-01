@@ -6,9 +6,11 @@ Dokumentasi Pemakaian CrootJS dengan AI Companion dan Human in the loop.
 
 Pindah dari **JSCroot**? Baca [Dari JSCroot ke CrootJS](migrasi): alamat impor baru, fungsi yang dihapus beserta penggantinya, dan perilaku yang berubah.
 
-Impor setiap modul dari versi yang dipatok, mis. `https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/api.min.js`. Untuk produksi pakai `.min.js` untuk **semua** impor CrootJS di satu halaman, jangan dicampur dengan `.js`: `api.min.js` dan `storage.js` adalah alamat modul yang berbeda, jadi modul yang diimpor keduanya termuat dua kali dengan state masing-masing. Sejak 0.0.38 berkas `.min.js` di setiap rilis mengimpor `.min.js` modul pendampingnya.
+Impor setiap modul dari versi yang dipatok ke **tag**. Untuk produksi pakai berkas yang sudah diperkecil di folder `min/` (sejak 0.0.44), mis. `https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js`, untuk **semua** impor CrootJS di satu halaman. Jangan dicampur dengan `api.js` atau `api.min.js`: alamat yang berbeda berarti modul yang berbeda, jadi modul yang diimpor keduanya termuat dua kali dengan state masing-masing.
 
-Patok versi ke **tag** (`@0.0.39`), bukan ke SHA commit dari `main`. Berkas `.min.js` buatan kita hanya ada di commit rilis (di branch `dist`, sejak 0.0.40); untuk SHA dari `main`, jsDelivr memperkecil sendiri dan `api.min.js`-nya kembali mengimpor `"./storage.js"`.
+**Kenapa bukan `api.min.js`?** Nama lama itu tetap ada di setiap rilis, tetapi untuk nama berakhiran `.min.js` dan `.min.css` jsDelivr kadang menyajikan hasil perkecilannya sendiri, dan itu menetap untuk versi tersebut (di 0.0.43: `storage.min.js` dan `template.min.js`). Berkas seperti itu tetap berjalan, tetapi ditolak browser kalau halaman memakai hash SRI, dan mengimpor `./storage.js`, bukan `./storage.min.js`. Nama di `min/` tidak berakhiran `.min`, jadi tidak terkena.
+
+Folder `min/` hanya ada di commit rilis (branch `dist`), jadi patok ke tag (`@0.0.44`), bukan ke SHA commit dari `main`.
 
 ### Memuat lebih cepat dengan `modulepreload`
 
@@ -29,12 +31,13 @@ Browser baru tahu sebuah modul butuh modul lain setelah modul itu selesai diundu
 | `mapmodel.js` | `model3d.js` | 1 |
 | `mapoffline.js` | `mapvector.js` | 1 |
 | `maptools.js` | `geomeasure.js`, `geo.js` | 2 |
+| `passkey.js` | `api.js`, `storage.js` | 2 |
 
-Tambahkan `<link rel="modulepreload">` di `<head>` untuk modul yang Anda impor **dan** modul di kolom "Ikut dimuat", dengan versi dan akhiran `.min.js` yang sama. Semuanya lalu diunduh bersamaan sejak awal. Contoh untuk halaman yang mengimpor `api.min.js`:
+Tambahkan `<link rel="modulepreload">` di `<head>` untuk modul yang Anda impor **dan** modul di kolom "Ikut dimuat", dengan versi dan folder yang sama. Semuanya lalu diunduh bersamaan sejak awal. Contoh untuk halaman yang mengimpor `min/api.js`:
 
 ```html
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/api.min.js" integrity="sha384-FkrcJYDj82Td9axSh3O+A2TIpwCIg67PsrurLGMr5vk4KnL8c+zONZlBbaMEU0Cy">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/storage.min.js" integrity="sha384-I68UpwZkgCfB4R68KBk7oSjwdRZqI+8zHf73gCvG+J2YFk5fxD3kBQjgt45dGk0Z">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="">
 <script type="module" src="index.js"></script>
 ```
 
@@ -44,15 +47,15 @@ Atribut `integrity` pada contoh di atas dijelaskan di bagian berikut. `python3 t
 
 ### Mengunci isi berkas dengan `integrity` (SRI)
 
-Pin versi menjamin URL-nya tetap, bukan isinya: isi di balik `@0.0.41` tetap bergantung pada jsDelivr dan GitHub. Dengan hash SRI (Subresource Integrity) browser menghitung hash berkas yang diunduh dan menolak menjalankannya kalau tidak cocok. Sejak 0.0.42 setiap rilis menyertakan `integrity.json` (`https://cdn.jsdelivr.net/gh/crootjs/lib@<versi>/integrity.json`): hash sha384 semua `.js`, `.min.js`, `.css`, dan (sejak 0.0.43) `.min.css`, ditambah modul yang diimpor setiap modul.
+Pin versi menjamin URL-nya tetap, bukan isinya: isi di balik `@0.0.41` tetap bergantung pada jsDelivr dan GitHub. Dengan hash SRI (Subresource Integrity) browser menghitung hash berkas yang diunduh dan menolak menjalankannya kalau tidak cocok. Sejak 0.0.42 setiap rilis menyertakan `integrity.json` (`https://cdn.jsdelivr.net/gh/crootjs/lib@<versi>/integrity.json`): hash sha384 semua berkas rilis, ditambah modul yang diimpor setiap modul. Pakai hash hanya untuk berkas di `min/` (sejak 0.0.44) atau `.js`/`.css` asli; `.min.js` dan `.min.css` bisa diganti jsDelivr (lihat di atas).
 
-`integrity` di `<link rel="modulepreload">` saja tidak cukup: hanya Chromium yang menolak berkas yang berubah, Firefox dan Safari tetap menjalankan modul yang diimpor `import`. Yang ditegakkan ketiganya adalah import map dengan kunci `integrity`, dan import map itu juga berlaku untuk import di dalam modul (`api.min.js` mengimpor `storage.min.js`). Pasang import map itu dari `integrity.js`, skrip **klasik** pertama di `<head>` (satu-satunya pengecualian aturan [modul ES](conventions#2-javascript-must-be-loaded-as-an-es-module)):
+`integrity` di `<link rel="modulepreload">` saja tidak cukup: hanya Chromium yang menolak berkas yang berubah, Firefox dan Safari tetap menjalankan modul yang diimpor `import`. Yang ditegakkan ketiganya adalah import map dengan kunci `integrity`, dan import map itu juga berlaku untuk import di dalam modul (`min/api.js` mengimpor `min/storage.js`). Pasang import map itu dari `integrity.js`, skrip **klasik** pertama di `<head>` (satu-satunya pengecualian aturan [modul ES](conventions#2-javascript-must-be-loaded-as-an-es-module)):
 
 ```html
 <head>
   <script src="integrity.js"></script>
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/api.min.js" integrity="sha384-FkrcJYDj82Td9axSh3O+A2TIpwCIg67PsrurLGMr5vk4KnL8c+zONZlBbaMEU0Cy">
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/storage.min.js" integrity="sha384-I68UpwZkgCfB4R68KBk7oSjwdRZqI+8zHf73gCvG+J2YFk5fxD3kBQjgt45dGk0Z">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="">
   <script type="module" src="index.js"></script>
 </head>
 ```
@@ -64,8 +67,8 @@ const map = document.createElement("script");
 map.type = "importmap";
 map.textContent = JSON.stringify({
     integrity: {
-        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/api.min.js": "sha384-FkrcJYDj82Td9axSh3O+A2TIpwCIg67PsrurLGMr5vk4KnL8c+zONZlBbaMEU0Cy",
-        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/storage.min.js": "sha384-I68UpwZkgCfB4R68KBk7oSjwdRZqI+8zHf73gCvG+J2YFk5fxD3kBQjgt45dGk0Z"
+        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js": "",
+        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js": ""
     }
 });
 document.currentScript.after(map);
@@ -73,9 +76,30 @@ document.currentScript.after(map);
 
 - Cantumkan setiap modul yang diimpor halaman **dan** modul di kolom "Ikut dimuat" (`openapi.js` juga memuat `yaml.js` dan `markdown.js` saat dibutuhkan). Modul yang tidak ada di daftar tetap dimuat, hanya tanpa dicek; `bump-pins.py` melaporkannya.
 - Tulis hash yang sama di `modulepreload`. Tanpa itu Chromium membuang hasil preload dan mengunduh modulnya lagi.
-- `crossorigin` tidak perlu untuk modul (selalu diminta dengan CORS), tetapi wajib untuk CSS: `<link rel="stylesheet" href="…/croot.min.css" integrity="…" crossorigin="anonymous">`, tanpa itu browser menolak stylesheet ber-`integrity` dari domain lain. `.min.css` baru ikut rilis (dan `integrity.json`) sejak 0.0.43; untuk 0.0.42 pakai `.css`, karena `.min.css`-nya diperkecil jsDelivr sendiri dan hash-nya tidak dijamin tetap.
-- Hash tidak perlu ditulis tangan: tulis `integrity=""` atau `"…/api.min.js": ""`, lalu jalankan `bump-pins.py` (bagian berikut) untuk mengisinya.
+- `crossorigin` tidak perlu untuk modul (selalu diminta dengan CORS), tetapi wajib untuk CSS: `<link rel="stylesheet" href="…/min/croot.css" integrity="…" crossorigin="anonymous">`, tanpa itu browser menolak stylesheet ber-`integrity` dari domain lain.
+- Hash tidak perlu ditulis tangan: tulis `integrity=""` atau `"…/min/api.js": ""`, lalu jalankan `bump-pins.py` (bagian berikut) untuk mengisinya.
 - Browser yang belum mengenal `integrity` di import map tetap memuat modulnya tanpa dicek. Kalau halaman sudah punya import map sendiri, tambahkan kunci `integrity` ke sana. Dekoder Draco yang diunduh `model3d.js` dari gstatic.com tidak tercakup.
+
+### Situs dengan Content-Security-Policy ketat
+
+CrootJS tidak memakai `eval` atau atribut `style`. Yang perlu disiapkan untuk CSP tanpa `'unsafe-inline'`, misalnya:
+
+```
+Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/gh/crootjs/; style-src 'self' https://cdn.jsdelivr.net/gh/crootjs/; connect-src 'self' https://api.example.com
+```
+
+**CSS modul.** Modul yang punya tampilan sendiri memasang elemen `<style>`, dan itu diblokir. Sejak 0.0.44 CSS yang sama tersedia sebagai berkas `min/<modul>.css`. Muat dengan `id` `crootjs-<modul>-style`; modul yang menemukan `id` itu tidak memasang `<style>` lagi:
+
+```html
+<link rel="stylesheet" id="crootjs-table-style" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/table.css">
+<link rel="stylesheet" id="crootjs-toast-style" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/toast.css">
+```
+
+Berlaku untuk `chart.js`, `combobox.js`, `form.js`, `map.js`, `mapcluster.js`, `mapcontrol.js`, `mapdraw.js`, `mapheat.js`, `mapmarker.js`, `mapmodel.js`, `mapsearch.js`, `maptools.js`, `model3d.js`, `model3dtools.js`, `openapi.js`, `pwa.js`, `router.js`, `table.js`, `toast.js`. Muat hanya yang dipakai halaman. Kalau diberi `integrity`, tambahkan juga `crossorigin="anonymous"`.
+
+**Peta dan 3D.** Tambahkan server tile ke `img-src` (juga `data:` dan `blob:` untuk `exportMapImage`). Model berkompresi Draco mengunduh dekoder dari `https://www.gstatic.com`: izinkan di `script-src` dan `connect-src`, dan tambahkan `'wasm-unsafe-eval'` di `script-src`.
+
+**Import map SRI.** Import map yang dipasang `integrity.js` termasuk skrip inline. Kalau diblokir, modul tetap berjalan **tanpa dicek**, dan satu-satunya tanda adalah pesan di console. Salin hash `'sha256-…'` dari pesan itu ke `script-src`, dan perbarui setiap ganti versi. Kalau server Anda memakai nonce, tambahkan saja `map.nonce = document.currentScript.nonce;` di `integrity.js`.
 
 ### Menaikkan versi dengan `bump-pins.py`
 
@@ -86,7 +110,7 @@ curl -fsSLO https://raw.githubusercontent.com/crootjs/lib/main/tools/bump-pins.p
 python3 bump-pins.py latest .     # atau versi tertentu: python3 bump-pins.py 0.0.42 .
 ```
 
-Setiap `crootjs/lib@x.y.z` di berkas `.html`, `.js`, `.md`, `.txt`, dan `.json` menjadi versi baru, dan setiap `integrity` di samping URL CrootJS diisi hash versi itu (dari `integrity.json`, atau dari berkas yang diunduh untuk versi sebelum 0.0.42). Kalau satu hash gagal diambil, tidak ada berkas yang ditulis. `latest` membaca https://croot.js.org/lib/version.json.
+Setiap `crootjs/lib@x.y.z` di berkas `.html`, `.js`, `.md`, `.txt`, dan `.json` menjadi versi baru, dan setiap `integrity` di samping URL CrootJS diisi hash versi itu (dari `integrity.json`, atau dari berkas yang diunduh untuk versi sebelum 0.0.42). Kalau satu hash gagal diambil, atau berkas `.min.js` ber-`integrity` ternyata diganti jsDelivr, tidak ada berkas yang ditulis. `latest` membaca https://croot.js.org/lib/version.json.
 
 Supaya dibuka PR setiap ada versi baru (seperti Dependabot), salin workflow ini ke repo Anda. Di Settings → Actions → General, aktifkan "Allow GitHub Actions to create and approve pull requests". PR yang dibuat dengan `github.token` tidak memicu workflow lain, jadi uji CI Anda tidak otomatis berjalan di PR itu.
 
@@ -131,12 +155,15 @@ Dokumentasi per-modul dari `crootjs/lib`:
 - [croot.css](css) — framework CSS kecil dan hijau (~2 KB gzip): HTML biasa langsung rapi tanpa kelas, plus tata letak (`.container`, `.stack`, `.cluster`, `.grid`), kartu, badge, alert, navigasi, mode gelap, dan tema lewat variabel CSS; ikon opsional `icons.css` (49 ikon, ~1,9 KB gzip)
 - [ui.css, themes.css, tabs.js](ui) — komponen aplikasi opsional (kerangka dengan sidebar, tab, menu, akordeon, angka ringkasan, sakelar, langkah, dan lainnya), empat tema berkarakter (`kampus`, `kertas`, `kontras`, `niaga`), `initTabs`, dan [pola halaman](https://croot.js.org/examples/pola/) siap salin
 - [form.js](form) — validasi form dengan pesan di bawah setiap field, ramah pembaca layar (`handleForm`, `validateForm`, `clearFormErrors`)
+- [combobox.js](combobox) — `<select>` yang bisa dicari dengan mengetik, pilihan ganda, dan pilihan dari server; pengganti Select2 (`initCombobox`)
 - [router.js](router) — router aplikasi satu halaman: mode hash/history, parameter `:id`, query, halaman 404, handler async, fokus dan `aria-current` (`startRouter`)
 - [table.js](table) — tabel data: urut per kolom, cari, halaman, mode server; pengganti jQuery DataTables (`createTable`)
-- [chart.js](chart) — grafik SVG batang, garis, dan donat yang ditulis sendiri: skala angka bulat, format angka Indonesia, mode gelap, tabel dan tooltip keyboard untuk aksesibilitas (`createChart`)
+- [chart.js](chart) — grafik SVG batang (tegak dan horizontal), garis, dan donat yang ditulis sendiri: skala angka bulat, format angka Indonesia, mode gelap, tabel dan tooltip keyboard untuk aksesibilitas (`createChart`)
 - [markdown.js](markdown) — Markdown menjadi HTML yang aman (HTML mentah di-escape, URL berbahaya ditolak), render ke elemen, muat file `.md` (`markdownToHTML`, `renderMarkdown`, `getMarkdown`)
 - [qr.js](qr) — kode QR sebagai SVG, ditulis sendiri (`renderQR`, `qrSVG`, `qrMatrix`)
 - [openapi.js](openapi) — dokumentasi API dari `openapi.yaml`/`.json`, pengganti Swagger UI, dengan kode `api.js` dan tombol coba per operasi (`renderOpenAPI`, `loadOpenAPI`, `openAPIExample`); pengurai YAML-nya `yaml.js` (`parseYAML`)
+- [stream.js](stream) — jawaban yang datang sedikit demi sedikit: jawaban AI kata demi kata, kemajuan pekerjaan, SSE lewat POST dengan header (`streamText`, `readStream`)
+- [passkey.js](passkey) — masuk dengan sidik jari, wajah, atau PIN perangkat (WebAuthn) (`registerPasskey`, `loginPasskey`, `passkeySupport`)
 - [cookie.js](cookie) — simpan/ambil/hapus cookie
 - [storage.js](storage) — simpan/ambil/hapus data di localStorage & sessionStorage (dengan opsi kadaluwarsa)
 - [debounce.js](debounce) — `debounce`/`throttle` untuk membatasi frekuensi eksekusi function (search-as-you-type, scroll, dsb)

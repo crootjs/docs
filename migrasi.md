@@ -12,10 +12,10 @@ CrootJS adalah penerus **JSCroot**. Modulnya sama asalnya (`jscroot/lib`), lalu 
    // sebelum
    import { getJSON } from "https://cdn.jsdelivr.net/gh/jscroot/lib@0.2.8/api.js";
    // sesudah
-   import { getJSON } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/api.min.js";
+   import { getJSON } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js";
    ```
 
-   Selalu patok versi (`@0.0.33`). Alamat tanpa versi (`jscroot/lib/api.js`, yang dipakai sebagian contoh lama) bisa berubah sewaktu-waktu. Untuk produksi pakai `.min.js`.
+   Selalu patok versi (`@0.0.33`). Alamat tanpa versi (`jscroot/lib/api.js`, yang dipakai sebagian contoh lama) bisa berubah sewaktu-waktu. Untuk produksi pakai berkas di `min/`.
 2. Kalau kode Anda berasal dari JSCroot **0.2.0 atau lebih lama**, sesuaikan urutan argumen dan fungsi yang sudah dihapus (tabel di bawah).
 3. Uji halamannya, termasuk saat server mati atau internet putus: perilaku kegagalan jaringan sudah berubah (lihat bagian terakhir).
 

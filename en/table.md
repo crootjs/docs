@@ -167,7 +167,7 @@ createTable("projects", {
 
 ## Appearance
 
-`table.js` injects a small default style (classes `crootjs-table-*`) at the start of `<head>`, so your page CSS always wins. Its colours follow the [croot.css](../css) variables (`--croot-border`, `--croot-muted`) and it still looks tidy without croot.css. Inactive page buttons get the `secondary` class, which croot.css renders as an outlined button. The generated structure:
+`table.js` injects a small default style (classes `crootjs-table-*`) at the start of `<head>`, so your page CSS always wins. For a strict CSP, load `min/table.css` ([how](./#sites-with-a-strict-content-security-policy)). Its colours follow the [croot.css](../css) variables (`--croot-border`, `--croot-muted`) and it still looks tidy without croot.css. Inactive page buttons get the `secondary` class, which croot.css renders as an outlined button. The generated structure:
 
 ```html
 <div class="crootjs-table">

@@ -4,7 +4,7 @@
 
 `map.js` displays an interactive map and draws GeoJSON data on top of it — written from scratch, without Leaflet or any other map library. The basemap is made of raster tiles (default: OpenStreetMap), the data is drawn as SVG, and everything can be panned, zoomed, and clicked, with either a mouse or a finger.
 
-Its CSS is *injected* automatically by the module itself (like [`toast.js`](toast)), so there is no CSS file to link. The browser downloads about 13 KB (gzip): `map.min.js` plus the [`geo.js`](geo) it uses. For comparison, Leaflet is about 46 KB (gzip) for its JS and CSS.
+Its CSS is *injected* automatically by the module itself (like [`toast.js`](toast)), so there is no CSS file to link (unless your site has a [strict CSP](./#sites-with-a-strict-content-security-policy)). The browser downloads about 13 KB (gzip): `min/map.js` plus the [`geo.js`](geo) it uses. For comparison, Leaflet is about 46 KB (gzip) for its JS and CSS.
 
 Icon markers, a scale bar, "my location", live tracking, coordinates, a right-click menu, fullscreen, drawing and editing geometry, address search, offline maps, 3D models on the map, measuring tools, image overlays, PNG export, point clustering, heatmaps, and routing live in separate [add-on modules](#add-on-modules), 1–8 KB each, so a page only downloads what it uses.
 
@@ -563,7 +563,7 @@ export function addText(id, position, text) {
 | `onContextMenu(runFunction)` | Same as `onMapContextMenu`; returns `stop()` |
 | `captureClick(runFunction)` | Borrows map clicks: while active, clicks and double-clicks are only passed to `runFunction(position, "click" \| "dblclick")` — no popups, no double-click zoom, no `onMapClick`. Returns `release()`. Used by the measuring tool |
 
-**Add-on modules must not import `map.js`.** A page usually loads `map.min.js`, whereas `import "./map.js"` from another module loads a *second copy* with its own list of maps — and the maps created by the page will not be found. The interface on the element avoids that: your module works with whichever copy of `map.js` the page uses.
+**Add-on modules must not import `map.js`.** A page usually loads `min/map.js`, whereas `import "./map.js"` from another module loads a *second copy* with its own list of maps — and the maps created by the page will not be found. The interface on the element avoids that: your module works with whichever copy of `map.js` the page uses.
 
 ## Notes
 

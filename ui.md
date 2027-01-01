@@ -12,10 +12,10 @@ Daripada mulai dari halaman kosong (dan berakhir dengan tampilan khas AI), salin
 ## Cara Pemakaian
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/croot.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/ui.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/themes.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/croot.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/ui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/themes.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/icons.css">
 <link rel="stylesheet" href="style.css">
 ```
 
@@ -99,7 +99,7 @@ Dialog (`<dialog>`) sudah ditata croot.css; taruh tombolnya di `<div class="acti
 ## `tabs.js`
 
 ```javascript
-import { initTabs } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/tabs.min.js";
+import { initTabs } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/tabs.js";
 
 const tabs = initTabs("tab-detail");
 tabs.select(2); // pindah ke tab ketiga dari kode

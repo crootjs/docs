@@ -6,9 +6,11 @@ Documentation for using CrootJS with an AI Companion and a human in the loop.
 
 Coming from **JSCroot**? Read [From JSCroot to CrootJS](migrasi): new import URLs, removed functions and their replacements, and changed behavior.
 
-Import every module from a pinned version, e.g. `https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/api.min.js`. In production use `.min.js` for **every** CrootJS import on a page, never mixed with `.js`: `api.min.js` and `storage.js` are different module URLs, so a module imported by both is loaded twice, each copy with its own state. Since 0.0.38 the `.min.js` files in every release import the `.min.js` of their sibling modules.
+Import every module from a version pinned to a **tag**. In production use the minified files in the `min/` folder (since 0.0.44), e.g. `https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js`, for **every** CrootJS import on a page. Never mix them with `api.js` or `api.min.js`: a different address is a different module, so a module imported by both is loaded twice, each copy with its own state.
 
-Pin to a **tag** (`@0.0.39`), not to a commit SHA from `main`. Our own `.min.js` files only exist in the release commits (on the `dist` branch, since 0.0.40); for a SHA from `main`, jsDelivr minifies on its own and its `api.min.js` imports `"./storage.js"` again.
+**Why not `api.min.js`?** The old names are still in every release, but for names ending in `.min.js` and `.min.css` jsDelivr sometimes serves a file it minified itself, and keeps doing so for that version (in 0.0.43: `storage.min.js` and `template.min.js`). Such a file still runs, but the browser rejects it when the page uses SRI hashes, and it imports `./storage.js` instead of `./storage.min.js`. Names in `min/` don't end in `.min`, so they aren't affected.
+
+The `min/` folder only exists in the release commits (`dist` branch), so pin to a tag (`@0.0.44`), not to a commit SHA from `main`.
 
 ### Loading faster with `modulepreload`
 
@@ -29,12 +31,13 @@ A browser only learns that a module needs another one after it has downloaded it
 | `mapmodel.js` | `model3d.js` | 1 |
 | `mapoffline.js` | `mapvector.js` | 1 |
 | `maptools.js` | `geomeasure.js`, `geo.js` | 2 |
+| `passkey.js` | `api.js`, `storage.js` | 2 |
 
-Add `<link rel="modulepreload">` in `<head>` for the modules you import **and** the ones in the "Also loads" column, with the same version and `.min.js` suffix. They are then all downloaded together from the start. Example for a page that imports `api.min.js`:
+Add `<link rel="modulepreload">` in `<head>` for the modules you import **and** the ones in the "Also loads" column, with the same version and folder. They are then all downloaded together from the start. Example for a page that imports `min/api.js`:
 
 ```html
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/api.min.js" integrity="sha384-FkrcJYDj82Td9axSh3O+A2TIpwCIg67PsrurLGMr5vk4KnL8c+zONZlBbaMEU0Cy">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/storage.min.js" integrity="sha384-I68UpwZkgCfB4R68KBk7oSjwdRZqI+8zHf73gCvG+J2YFk5fxD3kBQjgt45dGk0Z">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="">
 <script type="module" src="index.js"></script>
 ```
 
@@ -44,15 +47,15 @@ The `integrity` attributes in the example are explained in the next section. `py
 
 ### Locking file contents with `integrity` (SRI)
 
-Pinning a version keeps the URL the same, not the content: what is behind `@0.0.41` still depends on jsDelivr and GitHub. With an SRI (Subresource Integrity) hash the browser hashes the downloaded file and refuses to run it when the hash doesn't match. Since 0.0.42 every release includes `integrity.json` (`https://cdn.jsdelivr.net/gh/crootjs/lib@<version>/integrity.json`): sha384 hashes of every `.js`, `.min.js`, `.css`, and (since 0.0.43) `.min.css`, plus the modules each module imports.
+Pinning a version keeps the URL the same, not the content: what is behind `@0.0.41` still depends on jsDelivr and GitHub. With an SRI (Subresource Integrity) hash the browser hashes the downloaded file and refuses to run it when the hash doesn't match. Since 0.0.42 every release includes `integrity.json` (`https://cdn.jsdelivr.net/gh/crootjs/lib@<version>/integrity.json`): sha384 hashes of every file in the release, plus the modules each module imports. Only use hashes for files in `min/` (since 0.0.44) or the original `.js`/`.css`; `.min.js` and `.min.css` can be replaced by jsDelivr (see above).
 
-`integrity` on `<link rel="modulepreload">` alone is not enough: only Chromium rejects a changed file, Firefox and Safari still run the module loaded by `import`. All three enforce an import map with an `integrity` key, and that import map also covers imports inside modules (`api.min.js` imports `storage.min.js`). Install it from `integrity.js`, the first script in `<head>` and a **classic** one (the only exception to the [ES module rule](../conventions#2-javascript-must-be-loaded-as-an-es-module)):
+`integrity` on `<link rel="modulepreload">` alone is not enough: only Chromium rejects a changed file, Firefox and Safari still run the module loaded by `import`. All three enforce an import map with an `integrity` key, and that import map also covers imports inside modules (`min/api.js` imports `min/storage.js`). Install it from `integrity.js`, the first script in `<head>` and a **classic** one (the only exception to the [ES module rule](../conventions#2-javascript-must-be-loaded-as-an-es-module)):
 
 ```html
 <head>
   <script src="integrity.js"></script>
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/api.min.js" integrity="sha384-FkrcJYDj82Td9axSh3O+A2TIpwCIg67PsrurLGMr5vk4KnL8c+zONZlBbaMEU0Cy">
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/storage.min.js" integrity="sha384-I68UpwZkgCfB4R68KBk7oSjwdRZqI+8zHf73gCvG+J2YFk5fxD3kBQjgt45dGk0Z">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="">
   <script type="module" src="index.js"></script>
 </head>
 ```
@@ -64,8 +67,8 @@ const map = document.createElement("script");
 map.type = "importmap";
 map.textContent = JSON.stringify({
     integrity: {
-        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/api.min.js": "sha384-FkrcJYDj82Td9axSh3O+A2TIpwCIg67PsrurLGMr5vk4KnL8c+zONZlBbaMEU0Cy",
-        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/storage.min.js": "sha384-I68UpwZkgCfB4R68KBk7oSjwdRZqI+8zHf73gCvG+J2YFk5fxD3kBQjgt45dGk0Z"
+        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js": "",
+        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js": ""
     }
 });
 document.currentScript.after(map);
@@ -73,9 +76,30 @@ document.currentScript.after(map);
 
 - List every module the page imports **and** the ones in the "Also loads" column (`openapi.js` also loads `yaml.js` and `markdown.js` when needed). A module missing from the list still loads, just unchecked; `bump-pins.py` reports it.
 - Put the same hash on `modulepreload`. Without it Chromium discards the preloaded copy and downloads the module again.
-- Modules need no `crossorigin` (they are always requested with CORS), but CSS does: `<link rel="stylesheet" href="…/croot.min.css" integrity="…" crossorigin="anonymous">`; without it the browser rejects a cross-origin stylesheet that has `integrity`. `.min.css` files are part of releases (and `integrity.json`) since 0.0.43; for 0.0.42 use `.css`, because its `.min.css` was minified by jsDelivr itself and its hash is not guaranteed to stay the same.
-- No need to write hashes by hand: write `integrity=""` or `"…/api.min.js": ""`, then run `bump-pins.py` (next section) to fill them in.
+- Modules need no `crossorigin` (they are always requested with CORS), but CSS does: `<link rel="stylesheet" href="…/min/croot.css" integrity="…" crossorigin="anonymous">`; without it the browser rejects a cross-origin stylesheet that has `integrity`.
+- No need to write hashes by hand: write `integrity=""` or `"…/min/api.js": ""`, then run `bump-pins.py` (next section) to fill them in.
 - Browsers that don't know `integrity` in import maps still load the modules, unchecked. If the page already has its own import map, add the `integrity` key there. The Draco decoder that `model3d.js` downloads from gstatic.com is not covered.
+
+### Sites with a strict Content-Security-Policy
+
+CrootJS uses no `eval` or `style` attributes. What to prepare for a CSP without `'unsafe-inline'`, for example:
+
+```
+Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/gh/crootjs/; style-src 'self' https://cdn.jsdelivr.net/gh/crootjs/; connect-src 'self' https://api.example.com
+```
+
+**Module CSS.** Modules with their own look insert a `<style>` element, which is blocked. Since 0.0.44 the same CSS is available as `min/<module>.css`. Load it with the `id` `crootjs-<module>-style`; a module that finds that `id` doesn't insert its `<style>`:
+
+```html
+<link rel="stylesheet" id="crootjs-table-style" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/table.css">
+<link rel="stylesheet" id="crootjs-toast-style" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/toast.css">
+```
+
+This applies to `chart.js`, `combobox.js`, `form.js`, `map.js`, `mapcluster.js`, `mapcontrol.js`, `mapdraw.js`, `mapheat.js`, `mapmarker.js`, `mapmodel.js`, `mapsearch.js`, `maptools.js`, `model3d.js`, `model3dtools.js`, `openapi.js`, `pwa.js`, `router.js`, `table.js`, `toast.js`. Load only what the page uses. With `integrity`, also add `crossorigin="anonymous"`.
+
+**Maps and 3D.** Add the tile server to `img-src` (also `data:` and `blob:` for `exportMapImage`). Draco-compressed models download a decoder from `https://www.gstatic.com`: allow it in `script-src` and `connect-src`, and add `'wasm-unsafe-eval'` to `script-src`.
+
+**SRI import map.** The import map installed by `integrity.js` counts as an inline script. When it is blocked, modules still run **unchecked**, and the only sign is a console message. Copy the `'sha256-…'` hash from that message into `script-src`, and update it with every version change. If your server uses nonces, just add `map.nonce = document.currentScript.nonce;` to `integrity.js`.
 
 ### Bumping versions with `bump-pins.py`
 
@@ -86,7 +110,7 @@ curl -fsSLO https://raw.githubusercontent.com/crootjs/lib/main/tools/bump-pins.p
 python3 bump-pins.py latest .     # or a specific version: python3 bump-pins.py 0.0.42 .
 ```
 
-Every `crootjs/lib@x.y.z` in `.html`, `.js`, `.md`, `.txt`, and `.json` files becomes the new version, and every `integrity` next to a CrootJS URL gets that version's hash (from `integrity.json`, or from the downloaded file for versions before 0.0.42). If one hash can't be fetched, no file is written. `latest` reads https://croot.js.org/lib/version.json.
+Every `crootjs/lib@x.y.z` in `.html`, `.js`, `.md`, `.txt`, and `.json` files becomes the new version, and every `integrity` next to a CrootJS URL gets that version's hash (from `integrity.json`, or from the downloaded file for versions before 0.0.42). If one hash can't be fetched, or a `.min.js` file with `integrity` turns out to be replaced by jsDelivr, no file is written. `latest` reads https://croot.js.org/lib/version.json.
 
 To get a pull request for every new version (like Dependabot), copy this workflow into your repo. In Settings → Actions → General, enable "Allow GitHub Actions to create and approve pull requests". Pull requests opened with `github.token` don't trigger other workflows, so your CI won't run on them automatically.
 
@@ -131,12 +155,15 @@ Per-module documentation for `crootjs/lib`:
 - [croot.css](css) — small, green CSS framework (~2 KB gzipped): plain HTML looks finished without classes, plus layout (`.container`, `.stack`, `.cluster`, `.grid`), cards, badges, alerts, navigation, dark mode, and theming through CSS variables; optional `icons.css` (49 icons, ~1.9 KB gzipped)
 - [ui.css, themes.css, tabs.js](ui) — optional app components (shell with sidebar, tabs, menus, accordion, summary numbers, switch, steps, and more), four themes with character (`kampus`, `kertas`, `kontras`, `niaga`), `initTabs`, and copy-ready [page patterns](https://croot.js.org/examples/pola/)
 - [form.js](form) — form validation with a message under each field, screen-reader friendly (`handleForm`, `validateForm`, `clearFormErrors`)
+- [combobox.js](combobox) — a `<select>` you can search by typing, multiple choice, and options from a server; replaces Select2 (`initCombobox`)
 - [router.js](router) — single-page app router: hash/history mode, `:id` params, query, 404 page, async handlers, focus and `aria-current` (`startRouter`)
 - [table.js](table) — data table: per-column sort, search, pagination, server mode; replaces jQuery DataTables (`createTable`)
-- [chart.js](chart) — hand-written SVG bar, line, and donut charts: round-number axes, Indonesian number format, dark mode, accessible data table and keyboard tooltips (`createChart`)
+- [chart.js](chart) — hand-written SVG bar (vertical and horizontal), line, and donut charts: round-number axes, Indonesian number format, dark mode, accessible data table and keyboard tooltips (`createChart`)
 - [markdown.js](markdown) — Markdown to safe HTML (raw HTML escaped, dangerous URLs rejected), render into an element, load `.md` files (`markdownToHTML`, `renderMarkdown`, `getMarkdown`)
 - [qr.js](qr) — QR codes as SVG, written from scratch (`renderQR`, `qrSVG`, `qrMatrix`)
 - [openapi.js](openapi) — API documentation from `openapi.yaml`/`.json`, a Swagger UI replacement, with `api.js` code and a try-it button per operation (`renderOpenAPI`, `loadOpenAPI`, `openAPIExample`); its YAML parser is `yaml.js` (`parseYAML`)
+- [stream.js](stream) — responses that arrive bit by bit: AI answers word by word, job progress, SSE over POST with headers (`streamText`, `readStream`)
+- [passkey.js](passkey) — sign in with fingerprint, face, or device PIN (WebAuthn) (`registerPasskey`, `loginPasskey`, `passkeySupport`)
 - [cookie.js](cookie) — set/get/delete cookies
 - [storage.js](storage) — set/get/delete data in localStorage & sessionStorage (with an optional expiry)
 - [debounce.js](debounce) — `debounce`/`throttle` to limit how often a function runs (search-as-you-type, scroll, etc.)

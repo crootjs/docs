@@ -25,7 +25,7 @@ Four files in one folder, for example `docs-api/` in your backend's GitHub Pages
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Notes API Documentation</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/croot.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/croot.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="index.js"></script>
 </head>
@@ -39,7 +39,7 @@ Four files in one folder, for example `docs-api/` in your backend's GitHub Pages
 
 ```javascript
 // index.js
-import { renderOpenAPI } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/openapi.min.js";
+import { renderOpenAPI } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/openapi.js";
 
 renderOpenAPI("docs", "./openapi.yaml", {
     texts: { tryIt: "Try it", send: "Send", snippet: "CrootJS code", copy: "Copy" }
@@ -111,7 +111,7 @@ Every operation shows code ready to copy into a frontend:
 | `POST`, `PUT` with `multipart/form-data` | `uploadFile(url, "file", responseFunction, { field })` |
 | `PATCH`, other methods, non-JSON bodies | plain `fetch`, with a comment saying why |
 
-Path parameters become variables (`${id}`), query parameters are joined with `URLSearchParams`, and bearer/apiKey login is sent through the `{ headers }` option. When `openapi.js` is loaded from jsDelivr, the `api.js` import in that code uses the same version and suffix (`.min.js`).
+Path parameters become variables (`${id}`), query parameters are joined with `URLSearchParams`, and bearer/apiKey login is sent through the `{ headers }` option. When `openapi.js` is loaded from jsDelivr, the `api.js` import in that code uses the same version and folder (`min/`).
 
 ## "Try it" and CORS
 
@@ -170,7 +170,7 @@ Not supported yet: `$ref` to other files (shown as "`$ref` not found"), `servers
 The small YAML parser used by `openapi.js`, also usable on its own for configuration files. Turns YAML text into a JavaScript value, or throws a `SyntaxError` with the line number (also in `error.line`).
 
 ```javascript
-import { parseYAML } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/yaml.min.js";
+import { parseYAML } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/yaml.js";
 
 parseYAML("name: Sari\nhobbies: [reading, running]"); // { name: "Sari", hobbies: ["reading", "running"] }
 ```

@@ -148,7 +148,7 @@ Teks bawaan berbahasa Indonesia. Ganti sebagian atau semuanya lewat `texts`:
 
 ## Tampilan
 
-`table.js` menyuntik gaya bawaan kecil (kelas `crootjs-table-*`) di awal `<head>`, jadi CSS halaman Anda selalu menang. Warnanya mengikuti variabel [croot.css](css) (`--croot-border`, `--croot-muted`) dan tetap rapi tanpa croot.css. Tombol halaman yang tidak aktif diberi kelas `secondary`, yang di croot.css berarti tombol bergaris. Struktur yang dibuat:
+`table.js` menyuntik gaya bawaan kecil (kelas `crootjs-table-*`) di awal `<head>`, jadi CSS halaman Anda selalu menang. Untuk CSP ketat, muat `min/table.css` ([caranya](./#situs-dengan-content-security-policy-ketat)). Warnanya mengikuti variabel [croot.css](css) (`--croot-border`, `--croot-muted`) dan tetap rapi tanpa croot.css. Tombol halaman yang tidak aktif diberi kelas `secondary`, yang di croot.css berarti tombol bergaris. Struktur yang dibuat:
 
 ```html
 <div class="crootjs-table">

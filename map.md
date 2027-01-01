@@ -4,7 +4,7 @@
 
 `map.js` menampilkan peta interaktif dan menggambar data GeoJSON di atasnya — ditulis dari nol, tanpa Leaflet atau library peta lain. Peta dasarnya berupa tile raster (bawaan: OpenStreetMap), datanya digambar sebagai SVG, dan semuanya bisa digeser, di-zoom, dan diklik, baik dengan mouse maupun jari.
 
-CSS-nya di-*inject* otomatis oleh modul ini sendiri (seperti [`toast.js`](toast)), jadi tidak ada file CSS yang perlu ditautkan. Yang diunduh browser sekitar 13 KB (gzip): `map.min.js` beserta [`geo.js`](geo) yang dipakainya. Sebagai pembanding, Leaflet sekitar 46 KB (gzip) untuk JS dan CSS-nya.
+CSS-nya di-*inject* otomatis oleh modul ini sendiri (seperti [`toast.js`](toast)), jadi tidak ada file CSS yang perlu ditautkan (kecuali situs Anda memakai [CSP ketat](./#situs-dengan-content-security-policy-ketat)). Yang diunduh browser sekitar 13 KB (gzip): `min/map.js` beserta [`geo.js`](geo) yang dipakainya. Sebagai pembanding, Leaflet sekitar 46 KB (gzip) untuk JS dan CSS-nya.
 
 Marker ikon, skala, "lokasi saya", live tracking, koordinat, menu klik kanan, layar penuh, menggambar dan mengubah geometri, pencarian alamat, peta offline, model 3D di peta, alat ukur, gambar overlay, ekspor PNG, pengelompokan titik, heatmap, dan rute ada di [modul tambahan](#modul-tambahan) yang terpisah, masing-masing 1–8 KB, supaya halaman hanya mengunduh yang dipakainya.
 
@@ -563,7 +563,7 @@ export function addText(id, position, text) {
 | `onContextMenu(runFunction)` | Sama dengan `onMapContextMenu`; mengembalikan `stop()` |
 | `captureClick(runFunction)` | Meminjam klik peta: selama aktif, klik dan klik ganda hanya diteruskan ke `runFunction(position, "click" \| "dblclick")` — tanpa popup, tanpa zoom klik ganda, tanpa `onMapClick`. Mengembalikan `release()`. Dipakai alat ukur |
 
-**Modul tambahan jangan mengimpor `map.js`.** Halaman biasanya memuat `map.min.js`, sedangkan `import "./map.js"` dari modul lain memuat *salinan kedua* dengan daftar petanya sendiri — dan peta yang dibuat halaman tidak akan ditemukan. Antarmuka di elemen ini menghindari itu: modulmu bekerja dengan salinan `map.js` mana pun yang dipakai halaman.
+**Modul tambahan jangan mengimpor `map.js`.** Halaman biasanya memuat `min/map.js`, sedangkan `import "./map.js"` dari modul lain memuat *salinan kedua* dengan daftar petanya sendiri — dan peta yang dibuat halaman tidak akan ditemukan. Antarmuka di elemen ini menghindari itu: modulmu bekerja dengan salinan `map.js` mana pun yang dipakai halaman.
 
 ## Catatan
 

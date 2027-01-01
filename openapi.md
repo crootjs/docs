@@ -25,7 +25,7 @@ Empat berkas dalam satu folder, misalnya `docs-api/` di repo GitHub Pages backen
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dokumentasi API Catatan</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/croot.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/croot.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="index.js"></script>
 </head>
@@ -39,7 +39,7 @@ Empat berkas dalam satu folder, misalnya `docs-api/` di repo GitHub Pages backen
 
 ```javascript
 // index.js
-import { renderOpenAPI } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/openapi.min.js";
+import { renderOpenAPI } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/openapi.js";
 
 renderOpenAPI("dokumentasi", "./openapi.yaml");
 ```
@@ -109,7 +109,7 @@ Setiap operasi menampilkan kode yang siap disalin ke frontend:
 | `POST`, `PUT` dengan `multipart/form-data` | `uploadFile(url, "file", responseFunction, { field })` |
 | `PATCH`, metode lain, body bukan JSON | `fetch` biasa, dengan komentar alasannya |
 
-Parameter path menjadi variabel (`${id}`), parameter query dirangkai dengan `URLSearchParams`, dan login bearer/apiKey dikirim lewat opsi `{ headers }`. Kalau `openapi.js` dimuat dari jsDelivr, alamat impor `api.js` di kode itu memakai versi dan akhiran (`.min.js`) yang sama.
+Parameter path menjadi variabel (`${id}`), parameter query dirangkai dengan `URLSearchParams`, dan login bearer/apiKey dikirim lewat opsi `{ headers }`. Kalau `openapi.js` dimuat dari jsDelivr, alamat impor `api.js` di kode itu memakai versi dan folder (`min/`) yang sama.
 
 ## "Coba" dan CORS
 
@@ -168,7 +168,7 @@ Belum didukung: `$ref` ke berkas lain (ditampilkan sebagai "`$ref` tidak ditemuk
 Pengurai YAML kecil yang dipakai `openapi.js`, bisa juga dipakai sendiri untuk berkas konfigurasi. Mengubah teks YAML menjadi nilai JavaScript, atau melempar `SyntaxError` dengan nomor baris (juga di `error.line`).
 
 ```javascript
-import { parseYAML } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/yaml.min.js";
+import { parseYAML } from "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/yaml.js";
 
 parseYAML("nama: Sari\nhobi: [baca, lari]"); // { nama: "Sari", hobi: ["baca", "lari"] }
 ```

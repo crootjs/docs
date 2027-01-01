@@ -53,7 +53,8 @@ Creates a chart inside element `id` (usually an empty `<div>`). If that element 
 | `stacked` | `true` to stack the bars of several series instead of placing them side by side. `"bar"` only |
 | `format` | Function `number => text` for the tooltip, table, axis, and donut total. Defaults to `Intl.NumberFormat("id-ID")` |
 | `colors` | Array of CSS colors replacing the built-in palette, used in order per series (donut: per slice) |
-| `height` | Chart height in pixels. Default `300` |
+| `horizontal` | `true` for horizontal bars, suited to long labels (since 0.0.44). `"bar"` only, can be combined with `stacked` |
+| `height` | Chart height in pixels. Default `300`. For horizontal bars: the minimum height; by default it follows the content |
 
 ### `update(changes)`
 
@@ -75,6 +76,18 @@ Removes the chart with its legend, table, and size observer. The container eleme
 ## Chart Types
 
 - **Bar** (`"bar"`): vertical, always starting at zero so lengths are honest; negative values go below the zero line. Several series sit side by side per label, or stack with `stacked: true`. Bars are at most 24 px wide.
+- **Horizontal bar** (`"bar"` with `horizontal: true`): for long labels such as survey questions or department names. Labels are shown in full in a column on the left (at most 40% of the chart) and wrap onto several lines; they are never cut or skipped. The order from top to bottom follows `labels`, and the chart grows with the number of bars and label lines. Pointing at a label shows the tooltip too.
+
+```javascript
+createChart("survey", {
+    type: "bar",
+    horizontal: true,
+    title: "Average score per statement",
+    labels: ["The instructions were easy to understand", "There was enough time to answer every question"],
+    series: [{ name: "Score", values: [4.2, 3.6] }]
+});
+```
+
 - **Line** (`"line"`): one or more series. The value axis follows the data range (not forced to start at zero). Dots are drawn when labels are far enough apart; on highlight a vertical guide line and each series' dot appear.
 - **Donut** (`"donut"`): parts of a whole, with the total in the middle and percentages in the legend. Negative or missing values count as zero. If there are more slices than colors (8, or the length of `colors`), the first slices are shown up to one less than the number of colors and the rest are merged into a single "Lainnya" (Other) slice, because repeated colors make two slices look the same; sort your data first if you want the small ones merged.
 
@@ -82,7 +95,7 @@ A bar or line chart with more series than colors throws an `Error`. Merge series
 
 ## Size Follows the Container
 
-The chart width always equals its container's width. `chart.js` watches the container with `ResizeObserver` and redraws the SVG in real pixels whenever the width changes. This was chosen over a scaled `viewBox` because with `viewBox` the text shrinks on phones, whereas redrawing keeps text at 12 px and adapts the number of axis labels to the width (labels that do not fit are skipped). The height is fixed, from the `height` option.
+The chart width always equals its container's width. `chart.js` watches the container with `ResizeObserver` and redraws the SVG in real pixels whenever the width changes. This was chosen over a scaled `viewBox` because with `viewBox` the text shrinks on phones, whereas redrawing keeps text at 12 px and adapts the number of axis labels to the width (labels that do not fit are skipped). The height is fixed, from the `height` option, except for horizontal bars, which follow their content.
 
 A hidden container (`display: none`, width 0) is drawn once it becomes visible.
 
@@ -103,7 +116,7 @@ Or per chart with the `colors: ["#1d4ed8", "#b45309"]` option.
 
 Text, gridlines, gaps between segments, and the tooltip use croot.css variables (`--croot-text`, `--croot-muted`, `--croot-border`, `--croot-surface`, `--croot-focus`, `--croot-font`) with fallback values, so it works without croot.css. The 2 px gap between stacked segments and donut slices is `--croot-surface`, so place the chart on that background (e.g. inside a `.card`).
 
-The default styles are injected at the start of `<head>`, so your page CSS wins without `!important`. Classes you can override: `.crootjs-chart`, `.crootjs-chart-legend`, `.crootjs-chart-tooltip`, `.crootjs-chart-text`, `.crootjs-chart-grid`.
+The default styles are injected at the start of `<head>`, so your page CSS wins without `!important`. For a strict CSP, load `min/chart.css` ([how](./#sites-with-a-strict-content-security-policy)). Classes you can override: `.crootjs-chart`, `.crootjs-chart-legend`, `.crootjs-chart-tooltip`, `.crootjs-chart-text`, `.crootjs-chart-grid`.
 
 ## Accessibility
 

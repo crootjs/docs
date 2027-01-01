@@ -9,11 +9,11 @@ Dibuat dengan prinsip yang sama dengan modul JS CrootJS: kecil dan hemat (tidak 
 ## Cara Pemakaian
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/croot.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/croot.css">
 <link rel="stylesheet" href="style.css">
 ```
 
-Sejak 0.0.43 `croot.min.css` diperkecil sendiri oleh CrootJS dan ikut di setiap rilis, jadi isinya tetap dan hash SRI-nya ada di `integrity.json` ([SRI](./#mengunci-isi-berkas-dengan-integrity-sri)); sampai 0.0.42 jsDelivr yang memperkecilnya. Taruh CSS halaman Anda **sesudahnya**, walau sebenarnya urutan tidak menentukan: semua aturan `croot.css` ada di dalam `@layer croot`, dan CSS tanpa layer selalu menang atas layer, jadi Anda bisa menimpa apa pun tanpa `!important`.
+Berkas di `min/` (sejak 0.0.44) sudah diperkecil, dan hash SRI-nya ada di `integrity.json` ([SRI](./#mengunci-isi-berkas-dengan-integrity-sri)). Nama lama `croot.min.css` tetap ada, tetapi [isinya kadang diganti jsDelivr](./). Taruh CSS halaman Anda **sesudahnya**, walau sebenarnya urutan tidak menentukan: semua aturan `croot.css` ada di dalam `@layer croot`, dan CSS tanpa layer selalu menang atas layer, jadi Anda bisa menimpa apa pun tanpa `!important`.
 
 Contoh lengkap semua elemen dan komponen: [croot.js.org/examples/css](https://croot.js.org/examples/css/). Untuk halaman aplikasi ada tambahan opsional [`ui.css` dan `themes.css`](ui), dan [pola halaman](https://croot.js.org/examples/pola/) siap salin.
 
@@ -94,8 +94,8 @@ Jarak dan lebar kolom diatur per elemen dengan variabel:
 Set ikon kecil di file terpisah, `icons.css` (sekitar 2 KB gzip), pengganti Boxicons atau Font Awesome untuk dashboard. Halaman yang tidak memakai ikon cukup memuat `croot.css` saja.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/croot.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/croot.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/icons.css">
 
 <button><span class="icon icon-download" aria-hidden="true"></span> Unduh</button>
 
