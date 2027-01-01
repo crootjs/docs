@@ -36,8 +36,8 @@ A browser only learns that a module needs another one after it has downloaded it
 Add `<link rel="modulepreload">` in `<head>` for the modules you import **and** the ones in the "Also loads" column, with the same version and folder. They are then all downloaded together from the start. Example for a page that imports `min/api.js`:
 
 ```html
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="sha384-+cQUMvXQp7CzEhbZvzceX6f39jjOSSyfqbSDN1/TT7l3+CftFtcbSWXPjT296DQ9">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="sha384-Eairu94HWY29lwaajnLHA66Ri1zM9X4cE5A/txaI+6y/YIAHo7FaOHdq01D2s9L+">
 <script type="module" src="index.js"></script>
 ```
 
@@ -54,8 +54,8 @@ Pinning a version keeps the URL the same, not the content: what is behind `@0.0.
 ```html
 <head>
   <script src="integrity.js"></script>
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="">
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="sha384-+cQUMvXQp7CzEhbZvzceX6f39jjOSSyfqbSDN1/TT7l3+CftFtcbSWXPjT296DQ9">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="sha384-Eairu94HWY29lwaajnLHA66Ri1zM9X4cE5A/txaI+6y/YIAHo7FaOHdq01D2s9L+">
   <script type="module" src="index.js"></script>
 </head>
 ```
@@ -67,8 +67,8 @@ const map = document.createElement("script");
 map.type = "importmap";
 map.textContent = JSON.stringify({
     integrity: {
-        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js": "",
-        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js": ""
+        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js": "sha384-+cQUMvXQp7CzEhbZvzceX6f39jjOSSyfqbSDN1/TT7l3+CftFtcbSWXPjT296DQ9",
+        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js": "sha384-Eairu94HWY29lwaajnLHA66Ri1zM9X4cE5A/txaI+6y/YIAHo7FaOHdq01D2s9L+"
     }
 });
 document.currentScript.after(map);

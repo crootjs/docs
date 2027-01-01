@@ -36,8 +36,8 @@ Browser baru tahu sebuah modul butuh modul lain setelah modul itu selesai diundu
 Tambahkan `<link rel="modulepreload">` di `<head>` untuk modul yang Anda impor **dan** modul di kolom "Ikut dimuat", dengan versi dan folder yang sama. Semuanya lalu diunduh bersamaan sejak awal. Contoh untuk halaman yang mengimpor `min/api.js`:
 
 ```html
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="sha384-+cQUMvXQp7CzEhbZvzceX6f39jjOSSyfqbSDN1/TT7l3+CftFtcbSWXPjT296DQ9">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="sha384-Eairu94HWY29lwaajnLHA66Ri1zM9X4cE5A/txaI+6y/YIAHo7FaOHdq01D2s9L+">
 <script type="module" src="index.js"></script>
 ```
 
@@ -54,8 +54,8 @@ Pin versi menjamin URL-nya tetap, bukan isinya: isi di balik `@0.0.41` tetap ber
 ```html
 <head>
   <script src="integrity.js"></script>
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="">
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js" integrity="sha384-+cQUMvXQp7CzEhbZvzceX6f39jjOSSyfqbSDN1/TT7l3+CftFtcbSWXPjT296DQ9">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js" integrity="sha384-Eairu94HWY29lwaajnLHA66Ri1zM9X4cE5A/txaI+6y/YIAHo7FaOHdq01D2s9L+">
   <script type="module" src="index.js"></script>
 </head>
 ```
@@ -67,8 +67,8 @@ const map = document.createElement("script");
 map.type = "importmap";
 map.textContent = JSON.stringify({
     integrity: {
-        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js": "",
-        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js": ""
+        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/api.js": "sha384-+cQUMvXQp7CzEhbZvzceX6f39jjOSSyfqbSDN1/TT7l3+CftFtcbSWXPjT296DQ9",
+        "https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.44/min/storage.js": "sha384-Eairu94HWY29lwaajnLHA66Ri1zM9X4cE5A/txaI+6y/YIAHo7FaOHdq01D2s9L+"
     }
 });
 document.currentScript.after(map);
